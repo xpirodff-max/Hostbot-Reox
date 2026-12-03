@@ -46,9 +46,9 @@ except ValueError:
     logger.error("OWNER_ID or ADMIN_ID must be valid integers!")
     raise
 
-YOUR_USERNAME = '@REOXHERE'
-UPDATE_CHANNEL = 'https://t.me/REOXCODEX'
-YOUTUBE_CHANNEL = 'https://youtube.com/@REOXCODEX'
+YOUR_USERNAME = '@reoxhere'
+UPDATE_CHANNEL = 'https://t.me/reoxcodex'
+YOUTUBE_CHANNEL = 'https://youtube.com/@reoxcodex'
 CHANNEL_USERNAME = '@' + UPDATE_CHANNEL.rstrip('/').split('/')[-1]
 
 BASE_DIR = Path(__file__).parent.absolute()
@@ -271,80 +271,65 @@ def format_limit(limit):
 def get_main_keyboard(user_id):
     if user_id in admin_ids:
         keyboard = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="📢 Updates", url=UPDATE_CHANNEL, style="primary")],
-            [
-                InlineKeyboardButton(text="📤 Upload File", callback_data="upload_file", style="success"),
-                InlineKeyboardButton(text="📁 My File", callback_data="check_files", style="danger")
-            ],
-            [
-                InlineKeyboardButton(text="🔍 Search Files", callback_data="search_files", style="primary"),
-                InlineKeyboardButton(text="⚡ Bot Speed", callback_data="bot_speed", style="success")
-            ],
-            [
-                InlineKeyboardButton(text="📊 My Stats", callback_data="statistics", style="success"),
-                InlineKeyboardButton(text="👑 Admin Panel", callback_data="admin_panel", style="danger")
-            ],
-            [InlineKeyboardButton(text="💬 Contact", url=f"https://t.me/{YOUR_USERNAME.replace('@', '')}", style="primary")]
+            [InlineKeyboardButton(text="📢 Updates", url=UPDATE_CHANNEL)],
+            [InlineKeyboardButton(text="📤 Upload File", callback_data="upload_file"),
+             InlineKeyboardButton(text="📁 My Files", callback_data="check_files")],
+            [InlineKeyboardButton(text="🔍 Search Files", callback_data="search_files"),
+             InlineKeyboardButton(text="⚡ Bot Speed", callback_data="bot_speed")],
+            [InlineKeyboardButton(text="📊 My Stats", callback_data="statistics"),
+             InlineKeyboardButton(text="👑 Admin Panel", callback_data="admin_panel")],
+            [InlineKeyboardButton(text="💬 Contact", url=f"https://t.me/{YOUR_USERNAME.replace('@', '')}")]
         ])
     else:
         keyboard = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="📢 Updates Channel", url=UPDATE_CHANNEL, style="primary")],
-            [
-                InlineKeyboardButton(text="📤 Upload File", callback_data="upload_file", style="success"),
-                InlineKeyboardButton(text="📁 My File", callback_data="check_files", style="danger")
-            ],
-            [
-                InlineKeyboardButton(text="🔍 Search Files", callback_data="search_files", style="primary"),
-                InlineKeyboardButton(text="⚡ Bot Speed", callback_data="bot_speed", style="success")
-            ],
-            [InlineKeyboardButton(text="📊 My Stats", callback_data="statistics", style="success")],
-            [InlineKeyboardButton(text="💬 Contact Owner", url=f"https://t.me/{YOUR_USERNAME.replace('@', '')}", style="primary")]
+            [InlineKeyboardButton(text="📢 Updates Channel", url=UPDATE_CHANNEL)],
+            [InlineKeyboardButton(text="📤 Upload File", callback_data="upload_file"),
+             InlineKeyboardButton(text="📁 My Files", callback_data="check_files")],
+            [InlineKeyboardButton(text="🔍 Search Files", callback_data="search_files"),
+             InlineKeyboardButton(text="⚡ Bot Speed", callback_data="bot_speed")],
+            [InlineKeyboardButton(text="📊 My Stats", callback_data="statistics")],
+            [InlineKeyboardButton(text="💬 Contact Owner", url=f"https://t.me/{YOUR_USERNAME.replace('@', '')}")]
         ])
-
     return keyboard
 
 def get_admin_panel_keyboard():
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="⏱️ Bot Uptime", callback_data="admin_bot_uptime", style="primary")],
-        [InlineKeyboardButton(text="👥 Total Users", callback_data="admin_total_users_simple", style="success")],
-        [InlineKeyboardButton(text="📝 Logs", callback_data="admin_view_logs", style="danger")],
-        [InlineKeyboardButton(text="🏠 Main Menu", callback_data="back_to_main", style="primary")]
+        [InlineKeyboardButton(text="⏱️ Bot Uptime", callback_data="admin_bot_uptime")],
+        [InlineKeyboardButton(text="👥 Total Users", callback_data="admin_total_users_simple")],
+        [InlineKeyboardButton(text="📝 Logs", callback_data="admin_view_logs")],
+        [InlineKeyboardButton(text="🏠 Main Menu", callback_data="back_to_main")]
     ])
     return keyboard
 
 def build_welcome_text(user_id: int, full_name: str) -> str:
-    return f"""┏━━━━━━━━━━━━━━━━━━━━━━┓
-       🚀 <b>REOX HOSTBOT</b>
-       ⚡ <i>Script Runner Bot</i>
-┗━━━━━━━━━━━━━━━━━━━━━━┛
+    return f"""╔═══════════════════════╗
+    🚀 <b>REOX HOSTBOT</b> 🚀
+    ⚡ <i>Script Runner Bot</i>
+╚═══════════════════════╝
 
 👋 <b>Welcome, {full_name}!</b>
 
-┌ 👤 <b>USER INFORMATION</b>
-│
-├ 🆔 <b>Your ID:</b> <code>{user_id}</code>
-└ 📦 <b>Upload Limit:</b> Unlimited ♾️
+🆔 <b>Your ID:</b> <code>{user_id}</code>
+📦 <b>Upload Limit:</b> Unlimited ♾️
 
-┌ 🔥 <b>AVAILABLE FEATURES</b>
-│
-├ 📤 <b>Upload Files</b> — Python, JS, ZIP
-├ 📁 <b>Manage Files</b> — View, delete, organize
-├ 🔍 <b>Search Files</b> — Find by name/type
-├ ▶️ <b>Run Scripts</b> — Python/Node.js
-├ 🛑 <b>Stop Scripts</b> — Stop running scripts
-├ 📊 <b>View Stats</b> — Usage & storage
-├ ⚡ <b>Speed Test</b> — Response time
-├ 💾 <b>File Info</b> — Size, type, date
-└ ℹ️ <b>Help &amp; Support</b> — Get assistance
+━━━━━━━━━━━━━━━━━━━━
+<b>🔥 AVAILABLE FEATURES</b>
 
-┌ 📢 <b>OFFICIAL LINKS</b>
-│
-├ 📢 <b>Updates:</b> {UPDATE_CHANNEL}
-└ 🎥 <b>YouTube:</b> {YOUTUBE_CHANNEL}
+📤 <b>Upload Files</b> — Python, JS, ZIP
+📁 <b>Manage Files</b> — View, delete, organize
+🔍 <b>Search Files</b> — Find by name/type
+▶️ <b>Run Scripts</b> — Execute Python/Node.js
+🛑 <b>Stop Scripts</b> — Force stop running
+📊 <b>View Stats</b> — Usage & storage
+⚡ <b>Speed Test</b> — Bot response time
+💾 <b>File Info</b> — Size, type, date
+ℹ️ <b>Help &amp; Support</b> — Get assistance
 
-━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━
+📢 <b>Updates:</b> {UPDATE_CHANNEL}
+🎥 <b>YouTube:</b> {YOUTUBE_CHANNEL}
 
-⚡ <b>Developed By:</b> Aditya (REOX HERE)
+⚡ <b>Developed by</b> Aditya (REOX HERE)
 🔒 <b>Version:</b> 2.0"""
 
 @dp.message(Command("start"))
@@ -457,40 +442,22 @@ Upload your first file to get started! 🚀
 ╚═══════════════════════╝
 
 """
-buttons = []
-
-for i, (file_name, file_type) in enumerate(files, 1):
-    icon = "🐍" if file_type == "py" else "🟨" if file_type == "js" else "📦"
-    text += f"{i}. {icon} <code>{file_name}</code>\n"
-
-    is_favorite = file_name in user_favorites.get(user_id, [])
-    star = "⭐" if is_favorite else "☆"
-
-    buttons.append([
-        InlineKeyboardButton(
-            text=f"▶️ Run {file_name[:15]}",
-            callback_data=f"run_script:{file_name}",
-            style="success"
-        ),
-        InlineKeyboardButton(
-            text=f"{star}",
-            callback_data=f"toggle_fav:{file_name}",
-            style="primary"
-        )
-    ])
-
-    buttons.append([
-        InlineKeyboardButton(
-            text=f"ℹ️ Info {file_name[:15]}",
-            callback_data=f"file_info:{file_name}",
-            style="primary"
-        ),
-        InlineKeyboardButton(
-            text="🗑️ Delete",
-            callback_data=f"delete_file:{file_name}",
-            style="danger"
-        )
-    ])
+        buttons = []
+        for i, (file_name, file_type) in enumerate(files, 1):
+            icon = "🐍" if file_type == "py" else "🟨" if file_type == "js" else "📦"
+            text += f"{i}. {icon} <code>{file_name}</code>\n"
+            
+            is_favorite = file_name in user_favorites.get(user_id, [])
+            star = "⭐" if is_favorite else "☆"
+            
+            buttons.append([
+                InlineKeyboardButton(text=f"▶️ Run {file_name[:15]}", callback_data=f"run_script:{file_name}"),
+                InlineKeyboardButton(text=f"{star}", callback_data=f"toggle_fav:{file_name}")
+            ])
+            buttons.append([
+                InlineKeyboardButton(text=f"ℹ️ Info {file_name[:15]}", callback_data=f"file_info:{file_name}"),
+                InlineKeyboardButton(text=f"🗑️ Delete", callback_data=f"delete_file:{file_name}")
+            ])
         
         buttons.append([InlineKeyboardButton(text="🏠 Main Menu", callback_data="back_to_main")])
         back_keyboard = InlineKeyboardMarkup(inline_keyboard=buttons)
@@ -2402,7 +2369,7 @@ async def panel_api(request):
     return web.json_response(_collect())
 
 ADMIN_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genius HostBot - Dashboard</title><style>
+<title>Reox HostBot - Dashboard</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0f17;color:#e6edf3;display:flex;min-height:100vh}
 #side{width:220px;background:#111826;border-right:1px solid #1f2a3d;padding:16px 10px;position:fixed;top:0;bottom:0;left:0;z-index:20;transition:.2s}
 .logo{font-weight:800;font-size:17px;padding:4px 10px 16px}.logo span{color:#58a6ff}
@@ -2428,12 +2395,12 @@ input,textarea{background:#0b0f17;color:#e6edf3;border:1px solid #30363d;border-
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;display:none;font-size:13px;z-index:99}
 @media(max-width:760px){#side{left:-230px}#side.open{left:0}#main{margin-left:0}#top{display:flex}}
 </style></head><body>
-<div id="side"><div class="logo">🚀 Genius <span>HostBot</span></div>
+<div id="side"><div class="logo">🚀 Reox <span>HostBot</span></div>
 <button class="nav on" data-p="over">📊 Overview</button><button class="nav" data-p="bots">🤖 Running Bots</button>
 <button class="nav" data-p="files">📁 All Files</button><button class="nav" data-p="users">👥 Users</button>
 <button class="nav" data-p="cast">📢 Broadcast</button><button class="nav" data-p="set">⚙️ Settings</button>
 <a class="nav" href="/" style="text-decoration:none">🌐 Website</a><div class="side-foot">Developed by Aditya</div></div>
-<div id="main"><div id="top"><button class="a b" onclick="$('side').classList.toggle('open')">☰ Menu</button><b>Genius HostBot</b></div>
+<div id="main"><div id="top"><button class="a b" onclick="$('side').classList.toggle('open')">☰ Menu</button><b>Reox HostBot</b></div>
 <h2 id="ttl"></h2><div class="sub" id="st"></div><div id="view"></div></div><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);let D=null,P='over',Q='';
@@ -2469,7 +2436,7 @@ async def admin_page(request):
     return web.Response(text=ADMIN_HTML, content_type='text/html')
 
 LANDING_HTML = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genius HostBot - Free Telegram Bot Hosting</title><meta name="description" content="Python aur Node.js bots ko Telegram se free mein host karo. Unlimited uploads, koi premium nahi.">
+<title>Reox HostBot - Free Telegram Bot Hosting</title><meta name="description" content="Python aur Node.js bots ko Telegram se free mein host karo. Unlimited uploads, koi premium nahi.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,sans-serif;background:#070b12;color:#e6edf3;line-height:1.55}
 nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;position:sticky;top:0;background:#070b12ee;backdrop-filter:blur(8px);border-bottom:1px solid #151d2c;z-index:5}
@@ -2486,7 +2453,7 @@ details{background:#0f1624;border:1px solid #1f2a3d;border-radius:12px;padding:1
 .cta{text-align:center;background:linear-gradient(135deg,#12315f,#0f1624);border-radius:18px;padding:34px 20px}
 footer{text-align:center;color:#6b7785;padding:28px 10px;font-size:13px;border-top:1px solid #151d2c}footer a{color:#58a6ff;text-decoration:none;margin:0 6px}
 </style></head><body>
-<nav><b>🚀 Genius <span>HostBot</span></b><div><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div></nav>
+<nav><b>🚀 Reox<span>HostBot</span></b><div><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div></nav>
 <div class="hero"><div class="badge">🆓 100% Free &bull; Unlimited Uploads</div>
 <h1>Apne Bots ko <span>24/7</span> Host Karo<br>Seedha Telegram Se</h1>
 <p>Python (.py), Node.js (.js) ya ZIP file bhejo, dependencies khud install hongi aur bot chalu. Koi premium plan nahi, koi limit nahi.</p>
